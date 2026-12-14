@@ -45,8 +45,8 @@ core Intelligent Contract pattern, not a registry with AI decoration.
 ## Live evidence
 
 - Demo: https://commandku.github.io/prediction-resolution-oracle-genlayer/
-- Contract: CONTRACT_ADDRESS_PLACEHOLDER on GenLayer Studio chain 61999
-- Explorer: https://explorer-studio.genlayer.com/address/CONTRACT_ADDRESS_PLACEHOLDER
+- Contract: 0xE2EAd619B775D70c862246E769792A22Efa788bD on GenLayer Studio chain 61999
+- Explorer: https://explorer-studio.genlayer.com/address/0xE2EAd619B775D70c862246E769792A22Efa788bD
 - Seeded resolutions: marathon winning time YES, satellite launch
   postponed past deadline NO, cancelled festival award INVALID.
 

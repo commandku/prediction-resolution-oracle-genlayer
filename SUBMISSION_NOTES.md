@@ -21,8 +21,8 @@ Built by gracetyn.
 Evidence:
 - Repo: https://github.com/commandku/prediction-resolution-oracle-genlayer
 - Demo: https://commandku.github.io/prediction-resolution-oracle-genlayer/
-- Contract: CONTRACT_ADDRESS_PLACEHOLDER on GenLayer Studio chain 61999
-- Explorer: https://explorer-studio.genlayer.com/address/CONTRACT_ADDRESS_PLACEHOLDER
+- Contract: 0xE2EAd619B775D70c862246E769792A22Efa788bD on GenLayer Studio chain 61999
+- Explorer: https://explorer-studio.genlayer.com/address/0xE2EAd619B775D70c862246E769792A22Efa788bD
 
 Points rationale: prediction resolution is a flagship GenLayer use
 case that a deterministic chain cannot do. The AI judgement is the
