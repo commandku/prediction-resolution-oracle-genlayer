@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prediction Resolution Oracle for GenLayer</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<main>
+<section class="hero">
+<p class="eyebrow">Built by gracetyn</p>
+<h1>Prediction Resolution Oracle</h1>
+<p>Prediction markets live or die on resolution. This oracle asks GenLayer validators to read the written resolution criteria and the outcome evidence, apply deadlines, thresholds, and invalid conditions with an LLM inside the contract, and settle YES, NO, or INVALID with confidence and reasoning on chain.</p>
+<div class="badges"><span>GenLayer Studio 61999</span><span>Criteria plus outcome AI reading</span><span>Confidence on chain</span><span>No private key needed</span></div>
+</section>
+<section class="card">
+<h2>Live resolutions from the contract</h2>
+<p id="liveStatus">Reading resolutions from GenLayer Studio...</p>
+<div id="audits"></div>
+</section>
+<section class="grid">
+<article class="card">
+<h2>Resolve a new market</h2>
+<p>Fill the four inputs. The app prepares the exact <code>resolve_market</code> payload for GenLayer Studio, where validators fetch both pages and judge.</p>
+<label>Market name<input id="market" maxlength="80" placeholder="Aurora City Marathon winning time"></label>
+<label>The question<textarea id="question" maxlength="400" placeholder="Will the winning time be under 2 hours 10 minutes?"></textarea></label>
+<label>Resolution criteria page URL<input id="criteriaUrl" placeholder="https://..."></label>
+<label>Outcome evidence page URL<input id="outcomeUrl" placeholder="https://..."></label>
+<button id="prepare">Prepare resolution payload</button>
+<pre id="payload">Your payload will appear here.</pre>
+</article>
+<article class="card">
+<h2>How the AI decides</h2>
+<ol>
+<li>Validators independently fetch the criteria page and the outcome page.</li>
+<li>An LLM inside the contract applies the deadline, threshold, named source, and invalid conditions exactly as written.</li>
+<li>It must quote one exact phrase from each page as evidence.</li>
+<li>Validators agree on YES, NO, or INVALID and on confidence within 20 points.</li>
+<li>Outcome, confidence, reasoning, and both quotes are stored on chain.</li>
+</ol>
+<p>This is nondeterministic AI judgement settled by consensus, the core GenLayer pattern. A normal chain cannot read race results, launch updates, or festival statements and reason about whether a market question resolved.</p>
+<p>Testnet only. The contract holds no funds, pays nothing itself, and has no admin role.</p>
+</article>
+</section>
+</main>
+<script type="module" src="assets/live.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
