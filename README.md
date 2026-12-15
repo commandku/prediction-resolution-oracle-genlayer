@@ -57,8 +57,8 @@ as exact evidence. Local proof: `python3 tests/test_quote_validation.py`.
 ## Live evidence
 
 - Demo: https://commandku.github.io/prediction-resolution-oracle-genlayer/
-- Contract: 0xE2EAd619B775D70c862246E769792A22Efa788bD on GenLayer Studio chain 61999
-- Explorer: https://explorer-studio.genlayer.com/address/0xE2EAd619B775D70c862246E769792A22Efa788bD
+- Contract: 0xCd4459BcF40A6Af6EBED155f48fEa6EdDb75a183 on GenLayer Studio chain 61999
+- Explorer: https://explorer-studio.genlayer.com/address/0xCd4459BcF40A6Af6EBED155f48fEa6EdDb75a183
 - Seeded resolutions: marathon winning time YES, satellite launch
   postponed past deadline NO, cancelled festival award INVALID.
 

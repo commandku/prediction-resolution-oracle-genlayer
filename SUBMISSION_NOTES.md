@@ -21,8 +21,8 @@ Built by gracetyn.
 Evidence:
 - Repo: https://github.com/commandku/prediction-resolution-oracle-genlayer
 - Demo: https://commandku.github.io/prediction-resolution-oracle-genlayer/
-- Contract: 0xE2EAd619B775D70c862246E769792A22Efa788bD on GenLayer Studio chain 61999
-- Explorer: https://explorer-studio.genlayer.com/address/0xE2EAd619B775D70c862246E769792A22Efa788bD
+- Contract: 0xCd4459BcF40A6Af6EBED155f48fEa6EdDb75a183 on GenLayer Studio chain 61999
+- Explorer: https://explorer-studio.genlayer.com/address/0xCd4459BcF40A6Af6EBED155f48fEa6EdDb75a183
 
 Points rationale: prediction resolution is a flagship GenLayer use
 case that a deterministic chain cannot do. The AI judgement is the
@@ -39,3 +39,10 @@ leader quote absent from their fetched text, in addition to verdict
 agreement. Tests in tests/test_quote_validation.py prove invented
 quotes are rejected in leader and validator checks and exact quotes
 are accepted. Built by gracetyn.
+
+Quote validation redeploy: contract 0xCd4459BcF40A6Af6EBED155f48fEa6EdDb75a183,
+deploy tx 0x6e25e5705b14b772b40cdc686883bb425c32e26ad9988cecf4e3dbd1cdf6be66.
+Three seeded resolutions verified by live read: OrbitSat NO, Harbor
+Film Award INVALID, Aurora City Marathon YES, with quotes present as
+literal substrings of their criteria and outcome pages. The first
+marathon seed attempt did not store and was retried successfully.
