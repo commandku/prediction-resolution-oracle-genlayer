@@ -16,6 +16,28 @@ MAX_REASON_CHARS = 420
 OUTCOMES = ("YES", "NO", "INVALID")
 
 
+def is_exact_quote(quote, page) -> bool:
+    """True only for a nonempty quote copied literally from page."""
+    if not isinstance(quote, str) or not isinstance(page, str):
+        return False
+    quote = quote.strip()
+    return 0 < len(quote) <= MAX_QUOTE_CHARS and quote in page
+
+
+def exact_quote_or_raise(quote, page, label: str) -> str:
+    """Return the stripped quote only if it appears literally in page.
+
+    Quotes are never truncated here. Truncation could turn a valid
+    quote into text that no longer proves the stored evidence.
+    """
+    if not is_exact_quote(quote, page):
+        raise gl.vm.UserError(
+            "llm " + label + " must be a nonempty literal substring "
+            "of the fetched page and at most 240 characters"
+        )
+    return quote.strip()
+
+
 class PredictionResolutionOracle(gl.contract.Contract):
     """Resolve prediction market questions with AI consensus.
 
@@ -98,7 +120,7 @@ Rules:
    reported, or the question cannot be answered as written.
 8. Confidence is an integer from 50 to 100 showing how clear the
    evidence is. Clear exact evidence means 90 or more.
-9. Quote short exact phrases from each page as evidence. Never invent quotes.
+9. Quote short exact phrases from each page as evidence. Never invent quotes. Each quote must be copied character for character from its page and be at most 240 characters.
 10. Reasoning must name the criteria rule and the outcome fact that decided it.
 
 Market:
@@ -141,12 +163,14 @@ Reply as JSON with exactly these keys:
                 if not isinstance(value, str) or len(value.strip()) == 0:
                     raise gl.vm.UserError("llm " + label + " is empty")
 
+            criteria_quote = exact_quote_or_raise(criteria_quote, criteria_page, "criteria_quote")
+            outcome_quote = exact_quote_or_raise(outcome_quote, outcome_page, "outcome_quote")
             return {
                 "outcome": outcome,
                 "confidence": confidence,
                 "reasoning": reasoning.strip()[:MAX_REASON_CHARS],
-                "criteria_quote": criteria_quote.strip()[:MAX_QUOTE_CHARS],
-                "outcome_quote": outcome_quote.strip()[:MAX_QUOTE_CHARS],
+                "criteria_quote": criteria_quote,
+                "outcome_quote": outcome_quote,
             }
 
         def validator_fn(leader_result) -> bool:
@@ -156,6 +180,15 @@ Reply as JSON with exactly these keys:
             if not isinstance(leader_data, dict):
                 return False
             if leader_data.get("outcome") not in OUTCOMES:
+                return False
+            try:
+                validator_criteria_page = fetch(criteria_url, "criteria")
+                validator_outcome_page = fetch(outcome_url, "outcome")
+                if not is_exact_quote(leader_data.get("criteria_quote"), validator_criteria_page):
+                    return False
+                if not is_exact_quote(leader_data.get("outcome_quote"), validator_outcome_page):
+                    return False
+            except Exception:
                 return False
             try:
                 own_data = leader_fn()

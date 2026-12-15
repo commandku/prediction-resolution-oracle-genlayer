@@ -35,3 +35,14 @@ pattern, and the stored reasoning makes every resolution auditable.
 - Outcome and confidence are validated in contract code before storage.
 - The contract holds no funds, pays nothing itself, and has no admin.
 - Testnet only, zero cost, no private key needed to read resolutions.
+
+## Quote validation guardrail
+
+The leader validates each quote after stripping whitespace: nonempty,
+at most 240 characters, never truncated, and present as a literal
+substring of the exact page text it fetched. Validators do not trust
+the leader quotes. Each validator independently fetches the
+criteria and outcome pages and checks criteria_quote and outcome_quote against its own fetched text before
+applying the existing verdict agreement check. A quote absent from
+the corresponding fetched page makes the validator return false, so
+unsupported quotes cannot reach storage as exact evidence.

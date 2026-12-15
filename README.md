@@ -42,6 +42,18 @@ core Intelligent Contract pattern, not a registry with AI decoration.
 - The contract holds no funds, pays nothing itself, and has no admin.
 - Testnet only, zero cost, reading resolutions needs no private key.
 
+## Quote validation
+
+Steward review found that an earlier version could store a nonempty
+quote even if that quote was absent from its source page. That is
+fixed. The leader must return criteria_quote and outcome_quote as nonempty literal substrings
+of the corresponding fetched criteria and outcome pages, at most 240 characters, with no
+truncation. Every validator independently fetches both pages and
+rejects the leader result if either quote is not a literal substring
+of the page that validator fetched, in addition to the existing
+verdict agreement check. Invented quotes therefore cannot be stored
+as exact evidence. Local proof: `python3 tests/test_quote_validation.py`.
+
 ## Live evidence
 
 - Demo: https://commandku.github.io/prediction-resolution-oracle-genlayer/

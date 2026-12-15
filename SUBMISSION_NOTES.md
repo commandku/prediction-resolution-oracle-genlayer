@@ -29,3 +29,13 @@ case that a deterministic chain cannot do. The AI judgement is the
 product itself, visible in the contract, the seeded reasoning, and the
 live demo. Comparable accepted work from this builder scored 120 and
 200 points.
+
+Quote validation update: steward review correctly identified that a
+nonempty invented quote could previously be stored. The contract now
+requires criteria_quote and outcome_quote to be nonempty literal substrings of the
+corresponding fetched criteria and outcome pages, at most 240 characters with no
+truncation. Validators independently fetch both pages and reject any
+leader quote absent from their fetched text, in addition to verdict
+agreement. Tests in tests/test_quote_validation.py prove invented
+quotes are rejected in leader and validator checks and exact quotes
+are accepted. Built by gracetyn.
