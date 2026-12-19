@@ -38,7 +38,7 @@ pattern, and the stored reasoning makes every resolution auditable.
 
 ## Quote validation guardrail
 
-The leader validates each quote after stripping whitespace: nonempty,
+The leader rejects padded quotes outright: a quote whose original form differs from its stripped form, with surrounding space, tab, or newline, fails. Valid quotes are nonempty, unpadded,
 at most 240 characters, never truncated, and present as a literal
 substring of the exact page text it fetched. Validators do not trust
 the leader quotes. Each validator independently fetches the

@@ -1,7 +1,7 @@
 """Quote validation tests with a stubbed genlayer runtime.
 
 Run: python3 tests/test_quote_validation.py
-Proves invented quotes are rejected by leader validation and by the
+Proves invented and padded quotes are rejected by leader validation and by the
 validator quote check, while exact literal quotes are accepted.
 """
 import pathlib
@@ -79,6 +79,14 @@ assert mod.is_exact_quote(VALID_LLM["criteria_quote"], page)
 assert not mod.is_exact_quote("invented quote not on page", page)
 assert not mod.is_exact_quote("   ", page)
 assert not mod.is_exact_quote("a" * 241, "a" * 300)
+# Padded quotes rejected even when stripped text matches the page.
+for padded in (" " + VALID_LLM["criteria_quote"], VALID_LLM["criteria_quote"] + " ", "\t" + VALID_LLM["criteria_quote"] + "\n"):
+    assert not mod.is_exact_quote(padded, page)
+    try:
+        mod.exact_quote_or_raise(padded, page, "criteria_quote")
+        raise AssertionError("expected UserError for padded quote")
+    except UserError:
+        pass
 assert mod.exact_quote_or_raise(VALID_LLM["criteria_quote"], page, "criteria_quote")
 try:
     mod.exact_quote_or_raise("invented quote not on page", page, "criteria_quote")
@@ -102,6 +110,14 @@ try:
 except UserError:
     pass
 assert c.get_count() == 1, "invented quote must not store"
+# Leader rejects a padded quote whose stripped text matches.
+LLM["criteria_quote"] = " " + VALID_LLM["criteria_quote"] + " "
+try:
+    c.resolve_market(*args)
+    raise AssertionError("expected UserError for padded leader quote")
+except UserError:
+    pass
+assert c.get_count() == 1, "padded quote must not store"
 LLM.clear()
 LLM.update(VALID_LLM)
 
@@ -121,6 +137,9 @@ validator = captured["validator"]
 invented = dict(VALID_LLM)
 invented["criteria_quote"] = "invented quote not on page"
 assert validator(Return(invented)) is False
+padded = dict(VALID_LLM)
+padded["criteria_quote"] = " " + VALID_LLM["criteria_quote"] + "\n"
+assert validator(Return(padded)) is False
 assert validator(Return(dict(VALID_LLM))) is True
 
 print("QUOTE VALIDATION TESTS PASSED")

@@ -24,4 +24,7 @@ def test_exact_quote_accepted_and_invented_quote_rejected_by_validator(
     invented = dict({'outcome': 'YES', 'confidence': 95, 'reasoning': 'ok', 'criteria_quote': 'under 2 hours 10 minutes', 'outcome_quote': '2 hours 7 minutes'})
     invented["criteria_quote"] = "invented quote not on page"
     assert direct_vm.run_validator(leader_result=invented) is False
+    padded = dict({'outcome': 'YES', 'confidence': 95, 'reasoning': 'ok', 'criteria_quote': 'under 2 hours 10 minutes', 'outcome_quote': '2 hours 7 minutes'})
+    padded["criteria_quote"] = " " + padded["criteria_quote"] + "\n"
+    assert direct_vm.run_validator(leader_result=padded) is False
     assert direct_vm.run_validator(leader_result=dict({'outcome': 'YES', 'confidence': 95, 'reasoning': 'ok', 'criteria_quote': 'under 2 hours 10 minutes', 'outcome_quote': '2 hours 7 minutes'})) is True

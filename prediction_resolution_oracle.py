@@ -17,25 +17,32 @@ OUTCOMES = ("YES", "NO", "INVALID")
 
 
 def is_exact_quote(quote, page) -> bool:
-    """True only for a nonempty quote copied literally from page."""
+    """True only for a nonempty quote copied literally from page.
+
+    Padded quotes are rejected outright: the original form must equal
+    its stripped form and be a literal substring, so a quote with
+    surrounding whitespace absent from the source can never pass by
+    matching only after stripping.
+    """
     if not isinstance(quote, str) or not isinstance(page, str):
         return False
-    quote = quote.strip()
+    if quote != quote.strip():
+        return False
     return 0 < len(quote) <= MAX_QUOTE_CHARS and quote in page
 
 
 def exact_quote_or_raise(quote, page, label: str) -> str:
-    """Return the stripped quote only if it appears literally in page.
+    """Return the quote unchanged only if it appears literally in page.
 
     Quotes are never truncated here. Truncation could turn a valid
     quote into text that no longer proves the stored evidence.
     """
     if not is_exact_quote(quote, page):
         raise gl.vm.UserError(
-            "llm " + label + " must be a nonempty literal substring "
+            "llm " + label + " must be a nonempty unpadded literal substring "
             "of the fetched page and at most 240 characters"
         )
-    return quote.strip()
+    return quote
 
 
 class PredictionResolutionOracle(gl.contract.Contract):
@@ -120,7 +127,7 @@ Rules:
    reported, or the question cannot be answered as written.
 8. Confidence is an integer from 50 to 100 showing how clear the
    evidence is. Clear exact evidence means 90 or more.
-9. Quote short exact phrases from each page as evidence. Never invent quotes. Each quote must be copied character for character from its page and be at most 240 characters.
+9. Quote short exact phrases from each page as evidence. Never invent quotes. Each quote must be copied character for character from its page, with no added whitespace at either end, and be at most 240 characters.
 10. Reasoning must name the criteria rule and the outcome fact that decided it.
 
 Market:
